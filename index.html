@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consola Matemática</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 style="display:none;">Consola Matemática</h1>
+
+        <div id="bienvenida" class="tab active">
+            <h2>Consola Matemática</h2>
+            <tr>
+                <td>&nbsp;</td>
+                <td>class="auto-style9">
+                    <img class="auto-style11" src="imagenes/bienvenida.png" alt="Bienvenida" /></td>
+                <td>&nbsp;</td>
+            </tr>
+            <button onclick="iniciarApp()">Comenzar</button>
+        </div>
+
+        <div id="despedida" class="tab" style="display:none;">
+            <h2>Consola Matemática</h2>
+            <img src="~/imagenes/despedida.png" alt="Despedida">
+        </div>
+
+        <div class="tabs" style="display:none;" id="tabsMenu">
+            <button onclick="showTab('menu')">Menú</button>
+            <button onclick="showTab('progreso')">Progreso</button>
+            <button onclick="showTab('configuracion')">Configuración de Tarjeta</button>
+        </div>
+
+        <div id="menu" class="tab">
+            <h3>Selecciona una opción del menú:</h3>
+            <ul>
+                <li><button onclick="showTab('identificador')">1. Identificador de número</button></li>
+                <li><button onclick="startOperacion('suma')">2. Operaciones de suma</button></li>
+                <li><button onclick="startOperacion('resta')">3. Operaciones de resta</button></li>
+                <li><button onclick="startOperacion('multiplicacion')">4. Operaciones de multiplicación</button></li>
+                <li><button onclick="startOperacion('division')">5. Operaciones de división</button></li>
+                <li><button onclick="exitProgram()">6. Salir</button></li>
+            </ul>
+        </div>
+
+        <div id="identificador" class="tab identificador-tab">
+            <h3>Identificador de Número</h3>
+            <div id="pregunta"></div>
+            <div class="identificador-container" id="imagenContainer"></div>
+            <input type="text" id="respuestaInput" placeholder="Escribe tu respuesta aquí">
+            <button id="verificarBtn">Verificar</button>
+            <button id="siguienteIdentificadorBtn" style="display:none;">Siguiente</button>
+            <p id="resultado"></p>
+        </div>
+
+        <div id="operacion" class="tab identificador-tab">
+            <h3 id="tipoOperacionTitulo"></h3>
+            <div id="preguntaOperacion"></div>
+            <input type="text" id="respuestaOperacion" placeholder="Escribe tu respuesta aquí">
+            <button id="verificarOperacionBtn">Verificar</button>
+            <button id="siguienteOperacionBtn" style="display:none;">Siguiente</button>
+            <p id="resultadoOperacion"></p>
+        </div>
+
+        <div id="progreso" class="tab">
+            <h3>Progreso</h3>
+            <canvas id="progresoChart"></canvas>
+        </div>
+
+        <div id="configuracion" class="tab">
+            <h2>Configuración de Tarjeta RFID</h2>
+
+            <div>
+                <h3>Registrar Tarjeta</h3>
+                <input type="text" id="valorRegistrar" placeholder="Valor a asignar">
+                <button onclick="registrarTarjeta()">Registrar</button>
+            </div>
+
+            <div>
+                <h3>Borrar Tarjeta</h3>
+                <button onclick="borrarTarjeta()">Borrar</button>
+            </div>
+
+            <div>
+                <h3>Modificar Tarjeta</h3>
+                <input type="text" id="valorModificar" placeholder="Nuevo valor">
+                <button onclick="modificarTarjeta()">Modificar</button>
+            </div>
+
+            <p id="estado"></p>
+
+            <h3>Tarjetas Registradas</h3>
+            <table id="tablaTarjetas">
+                <thead>
+                    <tr>
+                        <th>UID</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCuerpo"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

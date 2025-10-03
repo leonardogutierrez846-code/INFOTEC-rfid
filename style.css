@@ -1,0 +1,153 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #12192c;
+  color: #ffffff;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+
+.tabs button {
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+  background: #2e3a59;
+  border: none;
+  color: white;
+  border-radius: 5px;
+}
+
+.tab {
+  display: none;
+  margin-top: 20px;
+}
+
+.tab.active {
+  display: block;
+}
+
+/* Fondo solo para Identificador */
+.identificador-tab {
+  background-image: url('imagenes/fondo2.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+  min-height: 400px;
+}
+
+.identificador-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  margin-bottom: 15px;
+}
+
+.identificador-container img.object {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Preguntas y resultados */
+#pregunta, #preguntaOperacion {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+#respuestaInput, #verificarBtn, #siguienteIdentificadorBtn,
+#respuestaOperacion, #verificarOperacionBtn, #siguienteOperacionBtn {
+  display: block;
+  margin: 10px auto;
+  padding: 5px 10px;
+  font-size: 16px;
+}
+
+#resultado, #resultadoOperacion {
+  font-size: 18px;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Progreso */
+#progreso { text-align: center; }
+#progreso canvas { max-width: 400px; margin: 20px auto; }
+
+/* Pantallas bienvenida y despedida */
+#bienvenida, #despedida { text-align: center; margin-top: 50px; }
+#bienvenida img, #despedida img { display: block; margin: 20px auto; max-width: 300px; }
+#bienvenida button { padding: 10px 20px; font-size: 18px; cursor: pointer; }
+
+/* Tabla de tarjetas */
+#tablaTarjetas { width: 100%; border-collapse: collapse; margin-top: 20px; }
+#tablaTarjetas th, #tablaTarjetas td { border: 1px solid black; padding: 8px; text-align: center; }
+#tablaTarjetas th { background-color: #f2f2f2; }
+
+/* Configuración de tarjeta */
+.config-section {
+  background: #1f2a44;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+.config-section h4 {
+  margin-bottom: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 10px 0;
+  background: #1f2a44;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  margin-top: 10px;
+  width: 80%;
+  text-align: center;
+}
+
+button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Corrección botones siguiente */
+#siguienteIdentificadorBtn,
+#siguienteOperacionBtn {
+  display: none;
+}
+
+#siguienteIdentificadorBtn.mostrar,
+#siguienteOperacionBtn.mostrar {
+  display: inline-block !important;
+}
+.auto-style11{
+  width: 297px;
+  height: 52px;
+}
